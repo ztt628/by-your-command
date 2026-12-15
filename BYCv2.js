@@ -12554,7 +12554,7 @@ function repairII() {
 }
 
 function repairVII() {
-	for(let i = 0; !(i >= z.vipersII.length); i++) {
+	for(let i = 0; !(i >= z.vipersVII.length); i++) {
 		if(z.vipersVII[i ] === -1) {
 			z.vipersVII[i ] = 0;
 			addAlert("Repaired a Viper Mk VII");
