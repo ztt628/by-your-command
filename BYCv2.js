@@ -6,7 +6,7 @@ var usernameRE = /href="\/collection\/user\/(.*?)">Collection/.exec(document.bod
 if(usernameRE){
 	myUsername = usernameRE[1];
 }
-var BYCversion = [2,7,2]; 
+var BYCversion = [2,7,3]; 
 /* TODO: deal with bouncing options (just change context, don't remove and add) */ 
 /*TODO: Major Victory CO */ 
 /* TODO: Admiral "Lee" Banner, President/Admiral/CAG "Billy" banners*/ 
@@ -6289,7 +6289,7 @@ function placeViper(sector) {
 }
 
 function placeAssaultRaptor(sector) {
-	for(let i = 0; !(i >= z.vipersII.length); i++) {
+	for(let i = 0; !(i >= z.assaultRaptors.length); i++) {
 		if(z.assaultRaptors[i ] === 0) {
 			z.assaultRaptors[i ] = sector;
 			t.value += "Placed an Assault Raptor in Sector " + sector + ".\r\n";
@@ -24967,14 +24967,14 @@ function activateSector(pickedScar) {
 		}
 	}
 	let vipersVII = false;
-	for(let j = 0; !(j >= z.vipersII.length) && !vipersVII && z.CFB; j++) {
+	for(let j = 0; !(j >= z.vipersVII.length) && !vipersVII && z.CFB; j++) {
 		if(z.vipersVII[j] === z.activatingSector) {
 			vipersVII = true;
 			unmannedTypes++;
 		}
 	}
 	let assaultRaptors = false;
-	for(let j = 0; !(j >= z.vipersII.length) && !assaultRaptors && z.daybreak; j++) {
+	for(let j = 0; !(j >= z.assaultRaptors.length) && !assaultRaptors && z.daybreak; j++) {
 		if(z.assaultRaptors[j] === z.activatingSector) {
 			assaultRaptors = true;
 			unmannedTypes++;
@@ -36358,7 +36358,7 @@ function mainMenu() {
 								break;
 							}
 						}
-						for(let i = 0; list[prompted - 1][0] === "Assault Raptor" && !(i >= z.vipersII.length); i++) {
+						for(let i = 0; list[prompted - 1][0] === "Assault Raptor" && !(i >= z.assaultRaptors.length); i++) {
 							if(z.assaultRaptors[i ] === 0) {
 								z.assaultRaptors[i ] = -2;
 								boldAlert("Destroyed an Assault Raptor in the Reserves.");
@@ -36464,7 +36464,7 @@ function mainMenu() {
 								break;
 							}
 						}
-						for(let i = 0; list[prompted - 1][0] === "Assault Raptor" && !(i >= z.vipersII.length); i++) {
+						for(let i = 0; list[prompted - 1][0] === "Assault Raptor" && !(i >= z.assaultRaptors.length); i++) {
 							if(z.assaultRaptors[i ] === 0) {
 								z.assaultRaptors[i ] = -2;
 								boldAlert("Destroyed an Assault Raptor in the Reserves.");
