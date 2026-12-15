@@ -6,7 +6,7 @@ var usernameRE = /href="\/collection\/user\/(.*?)">Collection/.exec(document.bod
 if(usernameRE){
 	myUsername = usernameRE[1];
 }
-var BYCversion = [2,7,3]; 
+var BYCversion = [2,7,2,1]; 
 /* TODO: deal with bouncing options (just change context, don't remove and add) */ 
 /*TODO: Major Victory CO */ 
 /* TODO: Admiral "Lee" Banner, President/Admiral/CAG "Billy" banners*/ 
@@ -9690,7 +9690,7 @@ function boxPlayer(player) {
 	z.antagonistic.splice(player, 1);
 	for(let j = 0; !(j >= z.mandatory[player].length); j++) {
 		if(z.mandatory[player][j]) {
-			plainAlert("It looks like " + z.players[player] + " may still have had to " + z.crisisOptions[j] +
+			plainAlert("It looks like " + z.players[player] + " may still have had to " + z.crisisOptions[player][j] +
 				"; if this is the case, you may need to use the deep menus or rewind.");
 		}
 	}
@@ -24581,7 +24581,7 @@ function gameSetup2() {
 	if(z.mutineer) {
 		let position = -1;
 		for(let j = 0; z.theMutineer === -1 && !(j >= z.numPlayers); j++) {
-			for(let k = 0; !(k >= z.loyaltyHands.length); k++) {
+			for(let k = 0; !(k >= z.loyaltyHands[j].length); k++) {
 				if(z.loyaltyHands[j][k] === 40) {
 					z.theMutineer = j;
 					position = k;
