@@ -6,7 +6,7 @@ var usernameRE = /href="\/collection\/user\/(.*?)">Collection/.exec(document.bod
 if(usernameRE){
 	myUsername = usernameRE[1];
 }
-var BYCversion = [2,7,1]; 
+var BYCversion = [2,7,2]; 
 /* TODO: deal with bouncing options (just change context, don't remove and add) */ 
 /*TODO: Major Victory CO */ 
 /* TODO: Admiral "Lee" Banner, President/Admiral/CAG "Billy" banners*/ 
@@ -16785,7 +16785,7 @@ function processTop() {
 						addOption(j, "Launch in a Viper Mk VII in Sector 5", undefined, false);
 						addOption(j, "Launch in a Viper Mk VII in Sector 6", undefined, false);
 					}
-					if(z.daybreak && vipersIIReserves() > 0) {
+					if(z.daybreak && assaultRaptorsReserves() > 0) {
 						addOption(j, "Launch in an Assault Raptor in Sector 5", undefined, false);
 						addOption(j, "Launch in an Assault Raptor in Sector 6", undefined, false);
 					}
