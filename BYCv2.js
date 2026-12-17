@@ -17691,7 +17691,7 @@ function processSkillCheckOutcome(fakeAutoPass) {
 				case 190:				/* Labor Union Strike */ 
 					increaseMorale();
 					break;
-				case 10:				/* Cripped Raider */
+				case 10:				/* Crippled Raider */
 				case 37:				/* Network Computers */
 				case 94:				/* Consult the Prisoner */
 				case 110:				/* Mysterious Guide */
@@ -32909,7 +32909,7 @@ function mainMenu() {
 			}
 		} else if(ch === "Reveal Self-Destruction (Personal Goal)") {
 			if(Array.isArray(z.personalGoalsBrutality)){
-				let confirmText = "Confirming you want to reveal your Acquire Power Personal Goal.  Note that this should technically only happen at the end of a turn.";
+				let confirmText = "Confirming you want to reveal your Self-Destruction Personal Goal.  Note that this should technically only happen at the end of a turn.";
 				confirmify(confirmText,mainMenu,()=>{
 					boldAlert(z.players[me] + " reveals "+d.loyaltyNames[z.personalGoalsBrutality[me]]+".");
 					z.personalGoalsBrutality[me] = null;
@@ -33014,10 +33014,10 @@ function mainMenu() {
 				}
 				confirmify(confirmText, mainMenu, () => {
 					for(let j = 0; !(j >= z.loyaltyHands[me].length); j++) {
-						if(z.loyaltyHands[me][j] === 26) {
+						if(z.loyaltyHands[me][j] === 30) {
 							z.loyaltyDiscards[me].push(z.loyaltyHands[me].splice(j, 1)[0]);
 							addAlert("You reveal " + d.loyaltyNames[26]);
-							t.value += bold(myPlayer + " reveals " + d.loyaltyNames[26]) + ".\r\n"; /* TODO: better context here */
+							t.value += bold(myPlayer + " reveals " + d.loyaltyNames[30]) + ".\r\n"; /* TODO: better context here */
 							addOption(me, "Discard a Skill Card", "Selfish", false);
 							if(6 >= z.distance) {
 								addOption(me, "[Selfish] Draw a replacement Loyalty card", undefined, true);
@@ -40272,11 +40272,14 @@ function mainMenu() {
 							if(myLocation === "Stranded on Caprica" || myLocation === "Brig" || myLocation === "Detention"){
 								addAlert("If you are going to be executed by this and choose to be executed first before sending yourself to the Brig, your new character will be sent to the Brig.  You likely don't want to do that, but in case you do, you'll have to use the deep menus.");	
 							} else if(isOnNewCaprica(me)){
+								/* TODO: proper context */
+								/* RULES: what if the inspecting player is not on New Caprica? */
 								plainAlert(z.players[me]+" will be moved to Detention.");
 								addOption(me,"Move a player to Detention",undefined,true);
 							} else {
+								/* TODO: proper context */
 								plainAlert(z.players[me]+" will be moved to the Brig.");
-								addOption(me,"Move a player to Detention",undefined,true);
+								addOption(me,"Move a player to the Brig",undefined,true);
 							}
 						}
 					}
