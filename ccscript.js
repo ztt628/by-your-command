@@ -8,7 +8,7 @@ var usernameRE = /href="\/collection\/user\/(.*?)">Collection/.exec(
 if (usernameRE) {
   myUsername = usernameRE[1];
 }
-var CCversion = [1, 1, 6, 1];
+var CCversion = [1, 1, 6, 2];
 var z = {};
 var ts = document.getElementsByTagName("textarea");
 var t = ts[ts.length - 1];
@@ -1629,7 +1629,7 @@ function promptUsernames(j) {
         j +
         "/" +
         z.numPlayers +
-        ").\nThe order you enter will be the order the players sit around the table (clockwise).",
+        ").\nThe order you enter will be the order the players sit around the circle (clockwise).",
       clearBackground,
       (prompted) => {
         z.usernames.push(prompted);
