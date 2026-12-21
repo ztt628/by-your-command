@@ -6,7 +6,7 @@ var usernameRE = /href="\/collection\/user\/(.*?)">Collection/.exec(document.bod
 if(usernameRE){
 	myUsername = usernameRE[1];
 }
-var BYCversion = [2,7,3]; 
+var BYCversion = [2,7,4]; 
 /* TODO: deal with bouncing options (just change context, don't remove and add) */ 
 /*TODO: Major Victory CO */ 
 /* TODO: Admiral "Lee" Banner, President/Admiral/CAG "Billy" banners*/ 
@@ -24967,14 +24967,14 @@ function activateSector(pickedScar) {
 		}
 	}
 	let vipersVII = false;
-	for(let j = 0; !(j >= z.vipersVII.length) && !vipersVII && z.CFB; j++) {
+	for(let j = 0; z.CFB && !(j >= z.vipersVII.length) && !vipersVII; j++) {
 		if(z.vipersVII[j] === z.activatingSector) {
 			vipersVII = true;
 			unmannedTypes++;
 		}
 	}
 	let assaultRaptors = false;
-	for(let j = 0; !(j >= z.assaultRaptors.length) && !assaultRaptors && z.daybreak; j++) {
+	for(let j = 0; z.daybreak && !(j >= z.assaultRaptors.length) && !assaultRaptors; j++) {
 		if(z.assaultRaptors[j] === z.activatingSector) {
 			assaultRaptors = true;
 			unmannedTypes++;
